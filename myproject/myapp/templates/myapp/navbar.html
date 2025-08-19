@@ -1,0 +1,33 @@
+{% load static %}
+<nav style="background-color: #0073b1; padding: 10px; display: flex; align-items: center; justify-content: space-between; font-family: Arial, sans-serif;">
+    <!-- Left side -->
+    <div style="display: flex; align-items: center;">
+        <a href="#" style="color: white; font-weight: bold; font-size: 20px; text-decoration: none; margin-right: 20px;">LinkedIn Clone</a>
+        <a href="#" style="color: white; margin-right: 15px; text-decoration: none;">Home</a>
+        <a href="#" style="color: white; margin-right: 15px; text-decoration: none;">My Network</a>
+        <a href="#" style="color: white; margin-right: 15px; text-decoration: none;">Jobs</a>
+        <a href="#" style="color: white; margin-right: 15px; text-decoration: none;">Messaging</a>
+        <a href="#" style="color: white; margin-right: 15px; text-decoration: none;">Notifications</a>
+    </div>
+
+    <!-- Right side -->
+    <div style="position: relative;">
+        <img src="{% static 'images/profile.png' %}" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; cursor: pointer;" onclick="toggleDropdown()">
+        <div id="profileDropdown" style="display: none; position: absolute; right: 0; background-color: white; border: 1px solid #ccc; border-radius: 5px; width: 200px; margin-top: 10px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1);">
+            <a  href="{% url 'profile' %}" style="display: block; padding: 10px; text-decoration: none; color: black;">👤 View Profile</a>
+            <a href="#" style="display: block; padding: 10px; text-decoration: none; color: black;">⚙ Settings & Privacy</a>
+            <a href="#" style="display: block; padding: 10px; text-decoration: none; color: black;">❓ Help</a>
+            <a href="#" style="display: block; padding: 10px; text-decoration: none; color: black;">🌐 Language</a>
+            <a href="#" style="display: block; padding: 10px; text-decoration: none; color: black;">📄 Posts & Activity</a>
+            <a href="#" style="display: block; padding: 10px; text-decoration: none; color: black;">💼 Job Posting Account</a>
+            <a href="#" style="display: block; padding: 10px; text-decoration: none; color: black;">🚪 Sign Out</a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    function toggleDropdown() {
+        let dropdown = document.getElementById('profileDropdown');
+        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+</script>

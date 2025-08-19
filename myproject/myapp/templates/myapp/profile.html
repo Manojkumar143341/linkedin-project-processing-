@@ -1,0 +1,218 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LinkedIn Style Profile</title>
+
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f3f2ef;
+      margin: 0;
+      color: #212121;
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+      display: flex;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      border-right: 1px solid #ddd;
+      padding-right: 20px;
+    }
+
+    .profile-photo {
+      width: 100%;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+
+    .name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+
+    .headline {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .location {
+      color: #777;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-bottom: 2px solid #0a66c2;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      color: #0a66c2;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #444;
+    }
+
+    /* Main content */
+    .main-content {
+      flex-grow: 1;
+      padding-left: 20px;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    /* Skills tags */
+    .skill-tag {
+      display: inline-block;
+      background: #e1ecf4;
+      color: #0a66c2;
+      padding: 6px 12px;
+      margin: 4px 6px 4px 0;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: default;
+      user-select: none;
+    }
+
+    /* Buttons */
+    .switch-user {
+      text-align: center;
+      margin: 40px auto 20px;
+      max-width: 960px;
+    }
+    .switch-user button {
+      background-color: #0a66c2;
+      border: none;
+      color: white;
+      padding: 10px 24px;
+      margin: 0 8px;
+      font-size: 1rem;
+      border-radius: 24px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .switch-user button:hover {
+      background-color: #004182;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Sidebar with photo, name, headline -->
+  <aside class="sidebar">
+    <img src="{% static 'myapp/images/profile.png' %}" alt="Profile Photo" class="profile-photo">
+<script src="{% static 'myapp/script.js' %}"></script>
+
+    <h1 class="name" id="name">Manoj Kumar</h1>
+    <p class="headline" id="headline">Information Technology Student | Aspiring Developer</p>
+    <p class="location">Coimbatore, Tamil Nadu, India</p>
+
+    <div class="section">
+      <h2 class="section-title">Skills</h2>
+      <div id="skills-list">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Django</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <section class="section" id="about-section">
+      <h2 class="section-title">About</h2>
+      <p id="about">Passionate about building scalable web applications and learning new technologies.</p>
+    </section>
+
+    <section class="section" id="education-section">
+      <h2 class="section-title">Education</h2>
+      <ul id="education-list">
+        <li>Bachelor of Engineering, Information Technology - Coimbatore Institute of Engineering and Technology (2022 - Present)</li>
+      </ul>
+    </section>
+
+    <section class="section" id="experience-section">
+      <h2 class="section-title">Experience</h2>
+      <ul id="experience-list">
+        <li>Intern - ABC Tech Solutions (Jun 2023 - Aug 2023)</li>
+        <li>Freelance Developer - Personal Projects</li>
+      </ul>
+    </section>
+
+    <section class="section" id="projects-section">
+      <h2 class="section-title">Projects</h2>
+      <ul id="projects-list">
+        <li>Typing Game (MERN stack) - Developed a realtime typing speed game.</li>
+        <li>Portfolio Website - Built with React and Django backend.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="hiring-section">
+      <h2 class="section-title">Hiring Activity</h2>
+      <ul id="hiring-list">
+        <li>Open to Software Developer roles.</li>
+        <li>Currently applying for internships in web development.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="portfolio-section">
+      <h2 class="section-title">Portfolio</h2>
+      <ul id="portfolio-list">
+        <li><a href="https://github.com/manojkumar" target="_blank">GitHub Profile</a></li>
+        <li><a href="https://www.linkedin.com/in/manojkumar" target="_blank">LinkedIn Profile</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- Switch User Buttons -->
+<div class="switch-user">
+  <button onclick="loadProfile('student')">Student</button>
+  <button onclick="loadProfile('professional')">Professional</button>
+  <button onclick="loadProfile('recruiter')">Recruiter</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
